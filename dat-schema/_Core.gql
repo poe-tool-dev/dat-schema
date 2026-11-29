@@ -3261,7 +3261,7 @@ type MapSeriesTiers {
   KeepersTier: i32
   MirageTier: i32
   AbyssalTier: i32
-  _: i32
+  AuguryTier: i32
 }
 
 type MapStashSpecialSubStashGroup {
