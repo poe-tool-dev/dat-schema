@@ -2348,7 +2348,7 @@ type EssenceReplacementType {
 type Essences {
   BaseItemType: BaseItemTypes @unique
   HASH32: u32
-  TankModValues: [i32]
+  DropLevel: [i32]
   MonsterTankMods: [Mods]
   _: [i32]
   MonsterMod: Mods
@@ -2821,7 +2821,7 @@ type GemEffects {
   AdditionalGrantedEffects: [GrantedEffects]
   _: bool
   _: bool
-  _: [i32]
+  GrantedEffectDisplayOrder: [i32]
   _: i32
   _: i32
 }
@@ -3130,7 +3130,7 @@ type GrantedEffectsPerLevel {
   _: i32
   CostAmounts: [i32]
   ActorLevel: f32
-  EffectOnPlayer: i32
+  ReservationMultiplier: i32
 }
 
 type GrantedEffectStatSets {
@@ -3687,7 +3687,7 @@ type ItemFrameType {
 type ItemInherentSkills {
   BaseItemType: BaseItemTypes @unique
   SkillsGranted: [SkillGems]
-  IsWeapon: bool
+  NoReservation: bool
 }
 
 # Added 0.1
@@ -4735,7 +4735,7 @@ type Mods @tags(list: ["crafting"]) {
   _: i32
   _: [GrantedEffectsPerLevel]
   RadiusJewelType: i32
-  IsEssenceOnlyModifier: bool
+  IsUnscalable: bool
   SpawnLevel_Override: i32
   SpawnWeight_Values: [i32]
 }
@@ -4961,7 +4961,7 @@ type MonsterTypes {
   EnergyShieldFromLife: i32
   DamageSpread: i32
   MonsterResistances: [MonsterResistances]
-  _: bool
+  BaseDamageIgnoresAttackSpeed: bool
   _: i32
 }
 
@@ -5046,7 +5046,7 @@ type MonsterVarieties {
   _: [MultiPartAchievements] # All rows empty
   _: bool
   _: bool
-  _: bool
+  NotSpectre: bool
   _: i32
   _: i32
   _: f32
@@ -5553,7 +5553,7 @@ type PantheonPanelLayout {
   QuestFlag2: QuestFlags
   QuestFlag3: QuestFlags
   QuestFlag4: QuestFlags
-  _: bool
+  IsDisabled: bool
   _: [_] # All rows empty
 }
 
@@ -6590,6 +6590,11 @@ type SkillGemGoldPricePerLevel {
     Price: i32
 }
 
+enum GemTypes @indexing(first: 0) {
+  ACTIVE
+  SUPPORT
+  META
+}
 
 type SkillGems @tags(list: ["item:def"]) {
   BaseItemType: BaseItemTypes @unique
@@ -6599,7 +6604,7 @@ type SkillGems @tags(list: ["item:def"]) {
   VaalVariant_BaseItemType: BaseItemTypes
   IsVaalVariant: bool
   GlobalSkillLevelStat: Stats
-  GemType: i32
+  GemType: GemTypes
   RegisterPrimaryGrantedEffect: bool
   RegisterSecondaryGrantedEffect: bool
   AwakenedVariant: SkillGems
@@ -6959,7 +6964,7 @@ type Stats @tags(list: ["crafting"]) {
   HASH32: u32
   BelongsActiveSkills: [ActiveSkills] @ref(column: "Id")
   Category: PassiveSkillStatCategories
-  _: bool
+  CannotGrantToMinion: bool
   "Marks stats that are registered by ApplyDamageFunctions"
   IsApplyDamageFunctionStat: bool
   IsScalable: bool
@@ -7677,7 +7682,7 @@ type WorldAreas {
   _: [i32]
   QuestFlags: [QuestFlags]
   _: i32
-  _: string
+  Description: string
   _: i32
   _: i32
   _: bool
