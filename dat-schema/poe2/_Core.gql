@@ -263,6 +263,48 @@ type AegisVariations {
   _: [string]
 }
 
+# Added 1.0
+type Affinities {
+  AffinityTier: AffinityTiers
+  _: i32
+  Id: string @unique
+  _: rid
+  Stat1: Stats
+  Stat2: Stats
+  Stat3: Stats
+  Stat4: Stats
+  Stat5: Stats
+  Stat6: Stats
+  Stat7: Stats
+  _: i32
+  _: i32
+  _: i32
+  _: i32
+  _: i32
+  _: i32
+  _: i32
+}
+
+# Added 1.0
+type AffinityStats {
+  _: rid
+  _: rid
+}
+
+# Added 1.0
+type AffinityTiers {
+  Id: string @unique
+  _: i32
+  _: i32
+}
+
+# Added 1.0
+type AffinityTypes {
+  _: rid
+  Stat1: Stats
+  Stat2: Stats
+}
+
 type AfflictionBalancePerLevel {
   _: i32
   _: f32
@@ -559,6 +601,17 @@ type AscendancyPassiveSkillOverrides {
   AscendancyToOverrideFor: Ascendancy
   SkillToOverride: PassiveSkills
   Override: PassiveSkills
+}
+
+# Added 1.0
+type AssassinCoinQuests {
+  MonsterVariety: MonsterVarieties
+  _: rid
+  _: rid
+  _: rid
+  _: i32
+  QuestFlag: QuestFlags
+  _: i32
 }
 
 # Added 0.5
@@ -1056,6 +1109,16 @@ type BrequelTreeSlots {
   BrequelSubTree: BrequelFruitRewardTypes
 }
 
+# Added 1.0
+type BuffCustomConsumptions {
+  Id: string @unique
+  _: [i32]
+  Stat1: Stats
+  Stat2: Stats
+  Stat3: Stats
+  Stat4: Stats
+}
+
 type BuffDefinitions {
   Id: string @unique
   Description: string
@@ -1351,6 +1414,13 @@ type CharacterPanelTabs {
   _: bool
 }
 
+# Added 1.0
+type CharacterSkillDisplayMods {
+  _: rid
+  SkillGem: SkillGems
+  _: bool
+}
+
 type CharacterVariationGroups {
   Id: string
   CharacterBase: Characters
@@ -1462,6 +1532,14 @@ type ChargeVariations {
   Stat: Stats
   BuffVisual: BuffVisuals
   Animation: MiscAnimated
+}
+
+# Added 1.0
+type CharmEmpowerments {
+  Id: string @unique
+  _: rid
+  Word: Words
+  BuffTemplate: BuffTemplates
 }
 
 type Chests {
@@ -1576,6 +1654,379 @@ type CompletionNotifications {
   _: i32
   _: i32
   _: i32
+}
+
+# Added 1.0
+type ConquerorsAtlasRecruits {
+  _: string
+  Name: string @localized
+  Description: string @localized
+  ConquerorsTroopType: ConquerorsTroopTypes
+  _: i32
+  _: [i32]
+  _: i32
+  _: bool
+}
+
+# Added 1.0
+type ConquerorsBalancePerLevel {
+  _: i32
+  _: i32
+  _: i32
+  _: i32
+  _: i32
+  _: i32
+  _: i32
+  _: i32
+}
+
+# Added 1.0
+type ConquerorsBalancePerMapTier {
+  _: i32
+  _: i32
+  _: i32
+  _: i32
+  _: i32
+  _: i32
+}
+
+# Added 1.0
+type ConquerorsBastionDialogueOnOpen {
+  NPCTalk: NPCTalk
+}
+
+# Added 1.0
+type ConquerorsCastleEvents {
+  Id: string @unique
+  _: string
+  _: string
+  _: string
+}
+
+# Added 1.0
+type ConquerorsCastleRecruits {
+  ConquerorsFaction: ConquerorsFactions
+  _: i32
+  ConquerorsTroopType: ConquerorsTroopTypes
+  Stats1: [Stats]
+  Stats2: [Stats]
+}
+
+# Added 1.0
+type ConquerorsCastleUpgrades {
+  Id: string @unique
+  _: i32
+  Name: string @localized
+  _: i32
+  _: i32
+  ConquerorsFaction: ConquerorsFactions
+  ConquerorsTroopType: ConquerorsTroopTypes
+  _: string
+  Description: string @localized
+  _: i32
+  _: i32
+  _: [ConquerorsCastleUpgrades]
+  ConquerorsTownResource: ConquerorsTownResources
+  Stats: [Stats]
+  _: [i32]
+}
+
+# Added 1.0
+type ConquerorsCommanders {
+  Id: string @unique
+  _: string @localized
+  _: string @localized
+  _: string
+  _: i32
+  _: string
+  _: string
+  Name: string @localized
+  _: string
+  _: string @localized
+}
+
+# Added 1.0
+type ConquerorsCurrencyTypes {
+  _: rid
+  ItemClasses: [ItemClasses]
+  _: i32
+  _: i32
+  _: i16
+  _: rid
+  _: i16
+  Name: string @localized
+  _: bool
+  _: string @localized
+}
+
+# Added 1.0
+type ConquerorsEndgameCastleBalance {
+  _: i32
+  _: i32
+  _: i32
+  _: i32
+  _: i32
+  _: i32
+}
+
+# Added 1.0
+type ConquerorsEndgameContentDifficulty {
+  _: rid
+  _: i32
+}
+
+# Added 1.0
+type ConquerorsEndgameModDifficulty {
+  _: rid
+  _: i32
+}
+
+# Added 1.0
+type ConquerorsFactions {
+  Id: string @unique
+  _: f32
+  _: f32
+  _: f32
+  _: string @localized
+  _: string
+  _: string @localized
+  Colour: Colours
+  _: i32
+  SoundEffect1: SoundEffects
+  SoundEffect2: SoundEffects
+  _: rid
+  Description: string @localized
+  _: [rid]
+  _: string
+  _: string
+  Stat: Stats
+  _: rid
+  _: i32
+}
+
+# Added 1.0
+type ConquerorsHumanPacksPerArea {
+  _: rid
+  _: rid
+  _: rid
+}
+
+# Added 1.0
+type ConquerorsMissions {
+  Id: string @unique
+  _: rid
+  Name: string @localized
+  Description: string @localized
+  _: bool
+  _: i32
+  _: i32
+  WorldArea: WorldAreas
+  _: i32
+  _: i32
+  _: i32
+  _: i32
+  _: i32
+  _: i32
+  QuestFlag1: QuestFlags
+  QuestFlag2: QuestFlags
+  _: rid
+  Quest: Quest
+  ConquerorsTroopType: ConquerorsTroopTypes
+  ConquerorsTroopTypes1: [ConquerorsTroopTypes]
+  ConquerorsTroopTypes2: [ConquerorsTroopTypes]
+  _: [i32]
+  _: bool
+  NPCTextAudio: NPCTextAudio
+  _: i32
+}
+
+# Added 1.0
+type ConquerorsMissionEnemyTroops {
+  ConquerorsMission: ConquerorsMissions
+  _: bool
+  # one byte holding 0 to 3; dat-schema has no 1-byte number
+  _: bool
+  ConquerorsTroopType: ConquerorsTroopTypes
+  _: i32
+}
+
+# Added 1.0
+type ConquerorsNotifications {
+  Id: string @unique
+  _: string
+  _: string
+  _: string @localized
+  _: string @localized
+  SoundEffect: SoundEffects
+}
+
+# Added 1.0
+type ConquerorsPvPMissions {
+  ConquerorsFaction: ConquerorsFactions
+  ConquerorsMission: ConquerorsMissions
+}
+
+# Added 1.0
+type ConquerorsRangedEffects {
+  Id: string @unique
+  _: rid
+  _: f32
+  _: f32
+  _: i32
+  _: f32
+}
+
+# Added 1.0
+type ConquerorsRecruits {
+  Id: string @unique
+  Name: string @localized
+  _: string
+  _: rid
+  ConquerorsTroopTypes: [ConquerorsTroopTypes]
+  _: [i32]
+  _: i32
+  # one byte holding 0 to 110; dat-schema has no 1-byte number
+  _: bool
+  _: [rid]
+}
+
+# Added 1.0
+type ConquerorsTerrainFeatures {
+  ExtraTerrainFeature: ExtraTerrainFeatures
+  ContentCultures: [ContentCultures]
+}
+
+# Added 1.0
+type ConquerorsTownResources {
+  Id: string @unique
+  _: string
+  _: bool
+  Name: string @localized
+  _: bool
+  ConquerorsFaction: ConquerorsFactions
+  _: string @localized
+}
+
+# Added 1.0
+type ConquerorsTownUpgradesLayout {
+  ConquerorsCastleUpgrade: ConquerorsCastleUpgrades
+  _: string
+  _: i32
+  _: i32
+  _: bool
+  _: string
+  _: string
+  _: i32
+  _: bool
+}
+
+# Added 1.0
+type ConquerorsTroopAdvantages {
+  _: rid
+  _: rid
+  _: bool
+}
+
+# Added 1.0
+type ConquerorsTroopProperties {
+  Id: string @unique
+  Name: string @localized
+  Description: string @localized
+  _: string
+  _: i32
+  _: i32
+  ConquerorsTroopTag1: ConquerorsTroopTags
+  _: i32
+  _: i32
+  _: i32
+  _: i32
+  _: i32
+  ConquerorsTroopTag2: ConquerorsTroopTags
+  ConquerorsTroopResistance1: ConquerorsTroopResistances
+  ConquerorsTroopResistance2: ConquerorsTroopResistances
+}
+
+# Added 1.0
+type ConquerorsTroopResistances {
+  Id: string @unique
+  _: string
+  _: string
+}
+
+# Added 1.0
+type ConquerorsTroopTags {
+  Id: string @unique
+  Name: string @localized
+  _: string
+}
+
+# Added 1.0
+type ConquerorsTroopTypes {
+  _: string
+  _: rid
+  _: i32
+  _: bool
+  Name: string @localized
+  _: ConquerorsTroopTypes
+  _: [rid]
+  ConquerorsUnitType1: ConquerorsUnitTypes
+  _: i32
+  ConquerorsUnitTypes: [ConquerorsUnitTypes]
+  _: [_]
+  ConquerorsUnitType2: ConquerorsUnitTypes
+  ConquerorsUnitType3: ConquerorsUnitTypes
+  _: i32
+  _: i32
+  _: f32
+  _: string
+  _: string
+  _: string
+  Description: string @localized
+  NPCTextAudio1: NPCTextAudio
+  NPCTextAudio2: NPCTextAudio
+  ConquerorsTroopTags: [ConquerorsTroopTags]
+  _: rid
+  _: i32
+  ConquerorsTroopResistances: [ConquerorsTroopResistances]
+  _: i32
+  Stats1: [Stats]
+  Stats2: [Stats]
+  _: bool
+}
+
+# Added 1.0
+type ConquerorsTroopVeterancy {
+  Id: string @unique
+  _: string
+}
+
+# Added 1.0
+type ConquerorsUnitLocation {
+  Id: string @unique
+  _: bool
+  _: bool
+}
+
+# Added 1.0
+type ConquerorsUnitTypes {
+  _: string
+  MonsterVariety: MonsterVarieties
+  _: i32
+  _: i32
+  _: i32
+  # one byte holding 5 to 13; dat-schema has no 1-byte number
+  _: bool
+  _: rid
+  _: bool
+  _: string @file(ext: ".ao")
+  _: i32
+  _: bool
+}
+
+# Added 1.0
+type ConquerorsVampireShrineEquivalencies {
+  _: rid
+  _: rid
 }
 
 # Added 0.5
@@ -1700,6 +2151,35 @@ type CraftingSpreeType @tags(list: ["crafting"]) {
   _: bool
   Text: string @localized
   _: i32
+}
+
+# Added 1.0
+type CreditsContent {
+  Id: string @unique
+  _: i32
+  _: string @localized
+  _: string
+  _: rid
+  _: f32
+}
+
+# Added 1.0
+type CreditsEntryFormats {
+  Id: string @unique
+  _: string
+  _: string
+  _: i32
+}
+
+# Added 1.0
+type CreditsMusic {
+  _: rid
+}
+
+# Added 1.0
+type CreditsProperties {
+  Id: string @unique
+  _: i16
 }
 
 type CrossbowSkillBoltOverride {
@@ -1914,6 +2394,14 @@ type DefaultMonsterStats {
   _: i32
 }
 
+# Added 1.0
+type DeferredItemStats {
+  Stat: Stats
+  _: string
+  ClientString: ClientStrings
+  ClientStrings2: ClientStrings2
+}
+
 type DeliriumStashTabLayout {
   Id: string @unique
   StoredItem: BaseItemTypes
@@ -2009,6 +2497,61 @@ type DivinationCardArt @tags(list: ["item:def"]) {
   _: string
   _: string
   _: string
+}
+
+# Added 1.0
+type DuplicantSkillTypeRules {
+  Id: string @unique
+  ActiveSkillType1: [ActiveSkillType]
+  ActiveSkillType2: [ActiveSkillType]
+  ActiveSkills: [ActiveSkills]
+}
+
+# Added 1.0
+type DuplicantStats {
+  _: rid
+  _: bool
+  _: rid
+  _: [rid]
+  _: [rid]
+}
+
+# Added 1.0
+type DuplicantType {
+  Id: string @unique
+  _: bool
+  _: bool
+  _: bool
+  _: bool
+  Stat1: Stats
+  _: bool
+  _: i16
+  _: rid
+  Stat2: Stats
+  Stats: [Stats]
+  _: [_]
+  Stat3: Stats
+}
+
+# Added 1.0
+type DuplicantVarieties {
+  Id: string @unique
+  DuplicantType: DuplicantType
+  MiscEffectPack1: MiscEffectPacks
+  MiscEffectPack2: MiscEffectPacks
+  _: i32
+  _: i32
+  _: i32
+  MiscAnimated: MiscAnimated
+}
+
+# Added 1.0
+type DuplicantVarietiesArtVariations {
+  DuplicantType: DuplicantType
+  _: i32
+  DuplicantVarieties: [DuplicantVarieties]
+  _: i32
+  Stat: Stats
 }
 
 type DynamicStashSlots {
@@ -2370,6 +2913,44 @@ type EndgamePlayerHideoutRewards {
   _: i32
 }
 
+# Added 1.0
+type EndgameQuickActionButtons {
+  Id: string @unique
+  QuickUseIcon: string
+  Description: ClientStrings2
+  ButtonArt: string
+  SoundEffectImpact: SoundEffects
+  SoundEffectStart: SoundEffects
+  _: bool
+  _: f32
+  _: i32
+}
+
+# Added 1.0
+type EndgameQuickActionButtonsRequiredQuestFlags {
+  Button: EndgameQuickActionButtons
+  _: i32
+  QuestFlag: QuestFlags
+  _: i32
+  QuestItem: BaseItemTypes
+  ErrorDescription: ClientStrings2
+  _: bool
+  KeywordPopup: KeywordPopups
+}
+
+# Added 1.0
+type EndgameQuickActionCurrencyItems {
+  Region: EndgameQuickActionButtons
+  _: i32
+  BaseItemTypes: BaseItemTypes
+  KeywordPopup: KeywordPopups
+  ErrorDescription: ClientStrings2
+  _: bool
+  _: i32
+  _: i32
+  _: ClientStrings2
+}
+
 # Added 0.5
 type EndgameQuickTravelHubs {
   Area: EndgameMaps
@@ -2382,43 +2963,6 @@ type EndgameQuickTravelHubs {
   Description2: ClientStrings
   Sound: SoundEffects
   _: bool
-}
-
-# Added 0.5
-type EndgameRegionActionButtons {
-  Id: string
-  QuickUseIcon: string
-  Description: ClientStrings2
-  ButtonArt: string
-  SoundEffectImpact: SoundEffects
-  SoundEffectStart: SoundEffects
-  _: bool
-  _: f32
-}
-
-# Added 0.5
-type EndgameRegionActionButtonsRequiredQuestFlags {
-  Button: EndgameRegionActionButtons
-  _: i32
-  _: rid
-  _: i32
-  QuestItem: BaseItemTypes
-  ErrorDescription: ClientStrings2
-  _: bool
-  KeywordPopup: KeywordPopups
-}
-
-# Added 0.5
-type EndgameRegionActionCurrencyItems {
-  Region: EndgameRegionActionButtons
-  _: i32
-  BaseItemTypes: BaseItemTypes
-  KeywordPopup: KeywordPopups
-  ErrorDescription: ClientStrings2
-  _: bool
-  _: i32
-  _: i32
-  _: rid # All rows empty
 }
 
 type EndgameSplinterInfoDisplay {
@@ -2772,9 +3316,44 @@ type ExtraTerrainFeatures {
   _: i32
 }
 
+# Added 1.0
+type ExtraTerrainFeatureAreaOverrides {
+  WorldArea: WorldAreas
+  ExtraTerrainFeature1: ExtraTerrainFeatures
+  ExtraTerrainFeature2: ExtraTerrainFeatures
+}
+
 type FadeOnCorpseConsumeEPKs {
   Effect: MiscEffectPacks
   FadeDuration: i32
+}
+
+# Added 1.0
+type FilterSearchCategory {
+  Id: string @unique
+  Name: string @localized
+}
+
+# Added 1.0
+type FilterSearchMenuType {
+  Id: string @unique
+  _: i32
+  _: string
+  _: bool
+}
+
+# Added 1.0
+type FilterSearchOptions {
+  Id: string @unique
+  _: [i32]
+  _: string
+  FilterGroup: FilterSearchCategory
+  _: bool
+  _: bool
+  _: bool
+  _: bool
+  KeywordPopup: KeywordPopups
+  Name: string @localized
 }
 
 type FixedHideoutDoodadTypes {
@@ -2964,6 +3543,46 @@ type GemTags {
   LocalLevelStat: Stats
   LocalQualityStat: Stats
   GlobalSpellLevelStat: Stats
+}
+
+# Added 1.0
+type GenericItemContainer {
+  Id: string @unique
+  QuestFlag1: QuestFlags
+  _: string
+  _: bool
+  QuestFlag2: QuestFlags
+  Name: string @localized
+  _: i32
+  GenericItemContainerLayout: GenericItemContainerLayout
+}
+
+# Added 1.0
+type GenericItemContainerLayout {
+  Id: string @unique
+  _: i32
+  _: i32
+  _: bool
+  _: bool
+}
+
+# Added 1.0
+type GenericItemContainerSlot {
+  GenericItemContainerLayout: GenericItemContainerLayout
+  _: i32
+  _: i32
+  _: i32
+  _: bool
+  _: i32
+  _: i32
+  _: i32
+  _: i32
+  GenericItemContainerSlotId: GenericItemContainerSlotId
+}
+
+# Added 1.0
+type GenericItemContainerSlotId {
+  Id: string @unique
 }
 
 type GenericLeagueRewardTypes @tags(list: ["item:droptable"]) {
@@ -3288,6 +3907,12 @@ type GrantedEffectStatSets {
   _: string
   _: string
   _: string
+}
+
+# Added 1.0
+type GrantedEffectStatSetsBooleanTemplates {
+  Id: string @unique
+  _: [rid]
 }
 
 type GrantedEffectStatSetsPerLevel {
@@ -3674,6 +4299,13 @@ type Incursion2EncounterTilePerArea {
   _: string
 }
 
+# Added 1.0
+type Incursion2LimbVisuals {
+  _: rid
+  ItemVisualIdentity1: ItemVisualIdentity
+  ItemVisualIdentity2: ItemVisualIdentity
+}
+
 # Added 0.4
 type Incursion2Medallions {
   Id: string @unique
@@ -3729,6 +4361,12 @@ type Incursion2TempleLevelPerCharacterLevel {
   _: i32
 }
 
+# Added 1.0
+type IndexableMonsterMods {
+  _: i32
+  _: rid
+}
+
 # Added 0.1
 type IndicatorConditions {
   Id: string @unique
@@ -3744,6 +4382,19 @@ type IndicatorConditions {
   _: rid
   _: rid
   Rarity: [Rarity]
+}
+
+# Added 1.0
+type InsultingCryAudioEvents {
+  _: rid
+  CharacterAudioEvents: [CharacterAudioEvents]
+}
+
+# Added 1.0
+type InsultingCryAudioEventsOverride {
+  MonsterVariety: MonsterVarieties
+  CharacterAudioEvents: [CharacterAudioEvents]
+  NPCTextAudio: [NPCTextAudio]
 }
 
 type InterpolateBuffEffect {
@@ -3770,6 +4421,19 @@ type Inventories {
 type IslandCompleteFlags {
   QuestFlag: QuestFlags
   MapPin: MapPins
+}
+
+# Added 1.0
+type ItemBoxPaperDollInventoryLayout {
+  Inventory: Inventories
+  _: i32
+  _: i32
+  _: i32
+  _: i32
+  _: i32
+  _: i32
+  _: i32
+  _: bool
 }
 
 type ItemClasses @tags(list: ["crafting"]) {
@@ -4451,6 +5115,16 @@ type Maps @tags(list: ["item:def", "item:recipe"]) {
 }
 
 
+# Added 1.0
+type MapPinLogicTypes {
+  Id: string @unique
+  _: bool
+  _: bool
+  SoundEffect1: SoundEffects
+  SoundEffect2: SoundEffects
+  SoundEffect3: SoundEffects
+}
+
 type MapSeries {
   Id: string @unique
   Name: string
@@ -4510,6 +5184,14 @@ type Melee {
   MeleeTrail9: MeleeTrails
 }
 
+# Added 1.0
+type MeleeTrailsAdditive {
+  Id: string @unique
+  Stat: Stats
+  MiscAnimated: MiscAnimated
+  _: i32
+}
+
 # Added 0.1
 type MemoryLineType {
   Id: string @unique
@@ -4523,6 +5205,13 @@ type MemoryLineType {
   _: rid
   Suffix: string @localized
   Mod: Mods
+}
+
+# Added 1.0
+type MercenaryCompanionVarieties {
+  Id: string @unique
+  MonsterVariety: MonsterVarieties
+  _: i32
 }
 
 type MetamorphosisStashTabLayout {
@@ -4586,6 +5275,15 @@ type MicrotransactionJewelVariations {
   _: i32
   BackgroundPupil: string
   RadiiArt: PassiveJewelRadiiArt
+}
+
+# Added 1.0
+type MicrotransactionMerchantStashVariations {
+  _: rid
+  _: bool
+  _: i32
+  _: i32
+  _: bool
 }
 
 type MicrotransactionObjectEffects {
@@ -4793,6 +5491,19 @@ type MiscProjectileModArtVariations {
   _: i32
   _: rid # All rows empty
   ProjectileMod: [MiscProjectileMod]
+}
+
+# Added 1.0
+type MiscTimelines {
+  Id: string @unique
+  _: string @file(ext: ".atl")
+}
+
+# Added 1.0
+type MiscTimelinesArtVariations {
+  Id: string @unique
+  _: i32
+  _: [rid]
 }
 
 type MissionTimerTypes {
@@ -5398,6 +6109,16 @@ type MysteryBoxes {
   Gradient: string
 }
 
+# Added 1.0
+type NPCPromptObjects {
+  Id: string @unique
+  MiscAnimated1: MiscAnimated
+  MiscAnimated2: MiscAnimated
+  MiscAnimated3: MiscAnimated
+  _: i32
+  MinimapIcon: MinimapIcons
+}
+
 type Notifications {
   Id: string @unique
   _: bool
@@ -5877,26 +6598,6 @@ type PassiveOverrideLimits {
   Description: string
 }
 
-# Added 0.2
-type PassiveSkillFilterGroups {
-  Id: string @unique
-  Name: string @localized
-}
-
-# Added 0.1
-type PassiveSkillFilterOptions {
-  Id: string @unique
-  Filters: string @localized
-  FilterGroup: PassiveSkillFilterGroups
-  _: i32
-  Name: string @localized
-  _: bool
-  _: bool
-  _: bool
-  _: bool
-  KeywordPopup: KeywordPopups
-}
-
 type PassiveSkillMasteryEffects {
   Id: string @unique
   HASH16: u16
@@ -6003,6 +6704,18 @@ type PassiveSkills {
   _: string
 }
 
+
+# Added 1.0
+type PassiveSkillQuestStaticRewards {
+  PassiveSkill1: PassiveSkills
+  QuestFlag1: QuestFlags
+  _: string
+  QuestFlag2: QuestFlags
+  _: string
+  _: bool
+  _: string
+  PassiveSkill2: PassiveSkills
+}
 
 type PassiveSkillTreeConnectionArt {
   Id: string @unique
@@ -6127,9 +6840,25 @@ type Pet {
   ReviveEffect: MicrotransactionReviveEffects
 }
 
+# Added 1.0
+type PlacementLocationDialogue {
+  ConquerorsTroopType: ConquerorsTroopTypes
+  _: i32
+  _: rid
+  NPCTextAudio: [NPCTextAudio]
+  SoundEffect: SoundEffects
+  _: i32
+}
+
 type PlayerMinionIntrinsicStats {
   Stat: Stats
   Value: i32
+}
+
+# Added 1.0
+type PoiseTypes {
+  Id: string @unique
+  BuffCustomConsumption: BuffCustomConsumptions
 }
 
 type PreloadFromStats {
@@ -6604,6 +7333,13 @@ type Scarabs {
   BaseItemType: BaseItemTypes @unique
 }
 
+# Added 1.0
+type SearchWordVariants {
+  Id: string @unique
+  _: string
+  _: [string]
+}
+
 type SentinelPassiveTypes {
   Id: string
   DefaultIcon: string
@@ -6853,6 +7589,13 @@ type SkillEvents {
   HASH32: u32
 }
 
+# Added 1.0
+type SkillGemCombinationSupports {
+  SkillGem1: SkillGems
+  SkillGem2: SkillGems
+  SkillGems: [SkillGems]
+}
+
 type SkillGemGoldPricePerLevel {
     Level: i32
     Price: i32
@@ -6919,6 +7662,14 @@ type SkillGemSupports {
   Supports: [SkillGems]
 }
 
+# Added 1.0
+type SkillMiscAnimatedAudioParameters {
+  ActiveSkill: ActiveSkills
+  _: i32
+  _: [string]
+  _: [i32]
+}
+
 type SkillMorphDisplay {
   Skill: ActiveSkills
   BuffDefinitions: [BuffDefinitions]
@@ -6929,6 +7680,13 @@ type SkillMorphDisplay {
   _: [f32]
   _: bool
   _: bool
+}
+
+# Added 1.0
+type SkillMorphRebind {
+  ActiveSkill1: ActiveSkills
+  ActiveSkill2: ActiveSkills
+  BuffDefinitions: [BuffDefinitions]
 }
 
 # Added 0.1
@@ -6976,6 +7734,12 @@ type SkillWeaponEffectsArtVariations {
 type SocketAudioEvents {
   SkillGem: SkillGems
   AudioEvent: CharacterAudioEvents
+}
+
+# Added 1.0
+type SpecialRarePacksPerArea {
+  _: rid
+  _: rid
 }
 
 type StandaloneOverride {
@@ -7538,12 +8302,6 @@ type TouchInteractionType {
   _: string
 }
 
-type TrapTools {
-  BaseItemType: BaseItemTypes @unique
-  DetonationType: i32 # 1 Manually 2 Proximity
-  ThrowTime: i32
-}
-
 type TreasureHunterMissions {
   Id: string
   _: rid # All rows empty
@@ -7743,11 +8501,34 @@ type UniqueOrigins {
   Origin: Origin
 }
 
+# Added 1.0
+type UniqueSoulEntrapment {
+  _: i32
+  MonsterVarieties: [MonsterVarieties]
+  _: [rid]
+  _: i32
+  Id: string @unique
+  _: [rid]
+}
+
 type UtilityFlaskBuffs {
   BuffDefinition: BuffDefinitions
   StatValues: [i32]
   StatValues2: [i32]
   _: rid # All rows empty
+}
+
+# Added 1.0
+type VeiledModArt {
+  Id: string @unique
+  _: [string]
+  _: [string]
+  _: [string]
+  _: string
+  _: string
+  _: string
+  _: [string]
+  _: string
 }
 
 type VirtualStatContextFlags {
@@ -7774,6 +8555,11 @@ type VisualPinProperties {
   _: bool
   _: bool
   _: bool
+}
+
+# Added 1.0
+type VisualQuestFlags {
+  QuestFlag: QuestFlags
 }
 
 type WaystoneStashTabSubgroups {
@@ -8056,6 +8842,13 @@ type WorldMapLegends {
   Acts: [Acts]
   _: bool
   _: string
+}
+
+# Added 1.0
+type WorldMapOnTravelDialogue {
+  _: rid
+  NPCType: NPCType
+  NPCTextAudio: NPCTextAudio
 }
 
 type WorldMapQuickTravelButtons {
