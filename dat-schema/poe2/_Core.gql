@@ -1316,6 +1316,8 @@ type Characters {
   MirageWarrior: MonsterVarieties
   DoubleTwo: MonsterVarieties
   DarkExile: MonsterVarieties
+  DeadRinger: MonsterVarieties
+  Reflection: MonsterVarieties
   Attr: string
   AttrLowercase: string
   Script: string
@@ -3068,6 +3070,7 @@ type GrantedEffects {
   "This support gem only supports active skills with at least one of these types"
   AllowedActiveSkillTypes: [ActiveSkillType]
   SupportGemLetter: string
+  _: bool
   "This support gem adds these types to supported active skills"
   AddedActiveSkillTypes: [ActiveSkillType]
   "This support gem does not support active skills with one of these types"
@@ -3155,8 +3158,6 @@ type GrantedEffectStatSetsPerLevel {
   BaseResolvedValues: [i32]
   AdditionalStatsValues: [i32]
   GrantedEffects: [GrantedEffects]
-  _: bool
-  _: i32
   AdditionalFlags: [Stats]
   FloatStats: [Stats]
   InterpolationBases: [EffectivenessCostConstants]
@@ -5692,7 +5693,6 @@ type PassiveSkills {
   IsJewelSocket: bool
   Ascendancy: Ascendancy
   IsAscendancyStartingNode: bool
-  ReminderStrings: [ReminderText]
   SkillPointsGranted: i32
   IsMultipleChoice: bool
   IsMultipleChoiceOption: bool
@@ -5744,6 +5744,13 @@ type PassiveSkills {
   _: i32
   QuestFlag: QuestFlags
   Requirement: ClientStrings
+  _: bool
+  _: bool
+  _: bool
+  _: rid
+  _: bool
+  _: bool
+  _: string
 }
 
 
