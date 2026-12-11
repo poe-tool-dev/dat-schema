@@ -141,6 +141,10 @@ type ActiveSkills {
   WeaponRequirements: ActiveSkillWeaponRequirement
   _: i32
   _: string
+  _: i32
+  _: bool
+  _: bool
+  _: i32
 }
 
 # Added 0.1
@@ -795,6 +799,8 @@ type BaseItemTypes @tags(list: ["item:def", "item:droptable"]) {
   _: [_] # All rows empty
   _: [_] # All rows empty
   _: [_] # All rows empty
+  _: i32
+  _: bool
 }
 
 type BattlePasses {
@@ -1106,6 +1112,7 @@ type BuffDefinitions {
   _: bool
   _: bool
   _: bool
+  _: rid
 }
 
 type BuffTemplates {
@@ -1745,6 +1752,7 @@ type CurrencyItems @tags(list: ["item:def", "item:recipe"]) {
   _: bool
   _: bool
   _: i32
+  _: QuestFlags
 }
 
 type CurrencyPerItemClassConditions {
@@ -2455,6 +2463,7 @@ type EssenceMods {
   Text: string @localized
   OutcomeMods: [Mods]
   OutcomeModWeights: [i32]
+  _: bool
 }
 
 # Added 0.5
@@ -3261,6 +3270,7 @@ type GrantedEffectsPerLevel {
   CostAmounts: [i32]
   ActorLevel: f32
   ReservationMultiplier: i32
+  _: i32
 }
 
 type GrantedEffectStatSets {
@@ -3275,6 +3285,9 @@ type GrantedEffectStatSets {
   "Values for these stats are NOT copied from the base StatSet of the GrantedEffect"
   IgnoredStats: [Stats]
   UseSetAttackMulti: bool
+  _: string
+  _: string
+  _: string
 }
 
 type GrantedEffectStatSetsPerLevel {
@@ -4115,6 +4128,16 @@ type KeywordPopups {
   _: string
   ItemReference: KeywordPopupItemReference
   ModReference: KeywordPopupModReference
+}
+
+type KillstreakThresholds {
+  Kills: i32
+  "Monster that plays the effect, i.e. the 'nova' etc."
+  MonsterVarietiesKey: MonsterVarieties
+  AchievementItemsKey: AchievementItems
+  Stats: [Stats]
+  StatValues: [i32]
+  _: [BuffTemplates]
 }
 
 type KioskModeCharacterTutorials {
@@ -5293,6 +5316,7 @@ type MonsterVarieties {
   _: [i32]
   _: [_] # All rows empty
   _: string
+  _: [rid]
 }
 
 
