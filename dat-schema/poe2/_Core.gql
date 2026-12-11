@@ -367,6 +367,14 @@ type AlternateQualityTypes @tags(list: ["item:def"]) {
   ItemClass: [ItemClasses]
 }
 
+type AlternateSkillTargetingBehaviours {
+  Id: string @unique
+  "Maximum targeting distance used when no actor-specific override applies"
+  MaxDistance: i32
+  ClientStrings: ClientStrings
+  TargetingFlags: [i32]
+}
+
 
 # Added 0.1
 type AlternateTreeArt {
@@ -1228,7 +1236,6 @@ type CharacterMeleeSkills {
   MainHand: WieldableClasses
   OffHand: WieldableClasses
   SkillGems: [SkillGems]
-  _: bool
 }
 
 type CharacterPanelStats {
@@ -1964,6 +1971,7 @@ type EndgameMapAtlas {
   _: i32
   _: i32
   MapObjective: EndgameMapObjectives
+  _: i32
   _: i32
   _: EndgameMapAtlas
   BiomeGroundType: EndgameMapBiomeGroundTypes
@@ -3472,9 +3480,11 @@ type Incubators @tags(list: ["item:def"]) {
   Reward: string @localized
   HASH32: u32
   AchievementItemsKeys: [AchievementItems]
-  _: bool
+  _: i32
   RewardDescription: ClientStrings
   _: [i32]
+  _: i32
+  _: i32
 }
 
 # Added 0.4
@@ -3578,9 +3588,9 @@ type IndicatorConditions {
   ConditionStat: Stats
   _: bool
   _: bool
-  _: [i32]
-  _: i32
-  _: i32
+  _: [rid]
+  _: rid
+  _: rid
   Rarity: [Rarity]
 }
 
@@ -4157,12 +4167,13 @@ type MapConnections {
   MapPinsKey0: MapPins
   MapPinsKey1: MapPins
   QuestFlagStart: QuestFlags
-  RestrictedAreaText: string @localized
   QuestFlagEnd: QuestFlags
   _: rid # All rows empty
   _: QuestFlags
   _: i32
   _: i32
+  _: QuestFlags
+  _: QuestFlags
 }
 
 type MapCurrencyInventoryLayout {
@@ -4433,7 +4444,7 @@ type MicrotransactionPortalVariations {
   _: i32
   _: i32
   Script: string
-  MiscObjectDummy: MiscObjects
+  _: i32
 }
 
 type MicrotransactionShapeShiftSkins {
@@ -5169,6 +5180,18 @@ type MtxTypeGameSpecific {
   _: bool
 }
 
+type MysteryBoxes {
+  MtxTypesKey: MtxTypes
+  BK2File: string @file(ext: ".bk2")
+  BoxId: string
+  BundleId: string
+  _: string
+  _: string
+  _: bool
+  Logo: string
+  Gradient: string
+}
+
 type Notifications {
   Id: string @unique
   _: bool
@@ -5439,6 +5462,7 @@ type NPCTalkDialogueTextAudio {
   TargetCharacters: [Characters]
   _: i32
   _: i32
+  _: [i32]
   _: [_] # All rows empty
   NPC2: [NPCs]
   NPC3: [NPCs]
@@ -5449,6 +5473,8 @@ type NPCTalkDialogueTextAudio {
   QuestFlag5: [i32]
   Video: NPCTalkVideo
   Script: string
+  _: [rid]
+  _: [Ascendancy]
 }
 
 type NPCTalkMobileGroup {
@@ -6668,8 +6694,6 @@ type SkillMorphDisplay {
   _: [f32]
   _: bool
   _: bool
-  ActiveSkill: ActiveSkills
-  _: bool
 }
 
 # Added 0.1
@@ -6700,7 +6724,8 @@ type SkillSurgeEffects {
 type SkillWeaponEffectsArtVariations {
   Id: string
   WeaponEffect: [SkillWeaponEffects]
-  _: SkillWeaponEffectsArtVariations
+  _: i32
+  _: i32
 }
 
 type SocketAudioEvents {
@@ -7139,6 +7164,13 @@ type TempestTypes {
   _: string
   _: string
   _: i32
+}
+
+type TencentAutoLootPetCurrencies {
+  Id: string @unique
+  CurrencyItems: [CurrencyItems]
+  _: i32
+  _: [_] # All rows empty
 }
 
 type ThreeToOneRecipes {
