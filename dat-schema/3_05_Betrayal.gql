@@ -120,7 +120,7 @@ type BetrayalUpgrades {
   ModsKey: [Mods]
   ArtFile: string
   BetrayalUpgradeSlotsKey: i32
-  _: [i32]
+  _: [rid]
   ItemVisualIdentityKey0: ItemVisualIdentity
   ItemVisualIdentityKey1: ItemVisualIdentity
   ItemVisualIdentityKey2: ItemVisualIdentity # All rows empty
