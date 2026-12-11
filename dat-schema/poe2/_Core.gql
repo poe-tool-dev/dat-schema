@@ -117,6 +117,14 @@ type ActiveSkills {
   WeaponRequirements: ActiveSkillWeaponRequirement
   _: i32
   _: string
+  "1.0.0.1: 0-10; 10 on every grenade and trap throw, 8 on channelled skills"
+  _: i32
+  "1.0.0.1: set on parry and shield_block"
+  _: bool
+  "1.0.0.1: set only on align_fate"
+  _: bool
+  "1.0.0.1: 20-80 on slams and charges (e.g. 50 on cyclone, shield_charge)"
+  _: i32
 }
 
 # Added 0.1
@@ -737,6 +745,10 @@ type BaseItemTypes @tags(list: ["item:def", "item:droptable"]) {
   _: [_] # All rows empty
   _: [_] # All rows empty
   _: [_] # All rows empty
+  "1.0.0.1: 1 or 3 on four two-hand swords"
+  _: i32
+  "1.0.0.1: set only on Featherweight Boots"
+  _: bool
 }
 
 type BattlePasses {
@@ -1033,6 +1045,8 @@ type BuffDefinitions {
   _: bool
   _: bool
   _: bool
+  "1.0.0.1: set on 1 of 3,665 rows (key 4, unknown table)"
+  _: rid
 }
 
 type BuffTemplates {
@@ -1664,6 +1678,8 @@ type CurrencyItems @tags(list: ["item:def", "item:recipe"]) {
   _: bool
   _: bool
   _: i32
+  "1.0.0.1: set only on Crimson Copper (row 6568 of an unknown table)"
+  _: rid
 }
 
 type CurrencyPerItemClassConditions {
@@ -2348,6 +2364,8 @@ type EssenceMods {
   Text: string @localized
   OutcomeMods: [Mods]
   OutcomeModWeights: [i32]
+  "1.0.0.1: set on 1 of 180 rows"
+  _: bool
 }
 
 # Added 0.5
@@ -3142,6 +3160,8 @@ type GrantedEffectsPerLevel {
   CostAmounts: [i32]
   ActorLevel: f32
   ReservationMultiplier: i32
+  "1.0.0.1: 0 on 48,510 of 50,005 rows, otherwise e.g. 150 or 500"
+  _: i32
 }
 
 type GrantedEffectStatSets {
@@ -3156,6 +3176,11 @@ type GrantedEffectStatSets {
   "Values for these stats are NOT copied from the base StatSet of the GrantedEffect"
   IgnoredStats: [Stats]
   UseSetAttackMulti: bool
+  "1.0.0.1: on-hit sound, e.g. BladeVortex/Vortex_OnHitSG"
+  _: string
+  _: string
+  "1.0.0.1: on-hit sound on 2 rows (QueensProcessionReservationPlayer, InfernalStepPlayer)"
+  _: string
 }
 
 type GrantedEffectStatSetsPerLevel {
@@ -3964,6 +3989,19 @@ type KeywordPopups {
   _: string
   ItemReference: KeywordPopupItemReference
   ModReference: KeywordPopupModReference
+}
+
+type KillstreakThresholds {
+  Kills: i32
+  "Monster that plays the effect, i.e. the 'nova' etc."
+  MonsterVarietiesKey: MonsterVarieties
+  AchievementItemsKey: AchievementItems
+  "1.0.0.1: reward stats, e.g. 600 kills: has_killstreak_inevitable_criticals"
+  Stats: [Stats]
+  "1.0.0.1: one value per entry in Stats"
+  StatValues: [i32]
+  "1.0.0.1: set only at 60 kills (row 706 of an unknown table)"
+  _: [rid]
 }
 
 type KioskModeCharacterTutorials {
@@ -5111,6 +5149,8 @@ type MonsterVarieties {
   _: [i32]
   _: [_] # All rows empty
   _: string
+  "1.0.0.1: count 1 on 26 rows, 3 on 1; element type unknown"
+  _: [_]
 }
 
 
