@@ -1024,6 +1024,12 @@ type BrequelFruitTypes {
   _: rid # All rows empty
 }
 
+type BrequelItemResourceValues {
+  FleshgraftLevel: i32
+  Reward: BrequelFruitRewardTypes
+  GraftbloodStorage: i32
+}
+
 type BrequelPassiveSubTrees {
   Id: string @unique
   Wombgift: BaseItemTypes
@@ -1037,6 +1043,11 @@ type BrequelTreePassiveUnlocks {
   Passive: PassiveSkills
   Tree: BrequelPassiveSubTrees
   _: i32
+}
+
+type BrequelTreeSlots {
+  PassiveSkill: PassiveSkills @unique
+  BrequelSubTree: BrequelFruitRewardTypes
 }
 
 type BuffDefinitions {
@@ -1983,9 +1994,13 @@ type DisplayCaseTypes {
 
 type DivinationCardArt @tags(list: ["item:def"]) {
   BaseItemTypesKey: BaseItemTypes
-  VirtualFile: string
   Influences: [InfluenceTypes]
-  _: rid
+  _: MiscAnimated
+  _: string
+  _: string
+  _: string
+  _: string
+  _: string
 }
 
 type DynamicStashSlots {
@@ -2774,7 +2789,7 @@ type Flasks @tags(list: ["item:def"]) {
   "in 1/10 s"
   RecoveryTime: i32
   RecoveryTime2: i32
-  BuffDefinition: BuffDefinitions
+  GrantedEffect: GrantedEffectsPerLevel
   _: i32
   UtilityBuff: [UtilityFlaskBuffs]
 }
@@ -3473,7 +3488,7 @@ type HideoutDoodads {
   _: bool
   Tags: [HideoutDoodadTags]
   _: bool
-  Hideout: Hideouts
+  Hideout: [Hideouts]
   Category: HideoutDoodadCategory
   _: i32
   _: bool
@@ -3482,6 +3497,7 @@ type HideoutDoodads {
   HideoutSpecial: Hideouts
   HideoutItems: [HideoutDoodads]
   HideoutItemLink: HideoutDoodads
+  _: bool
   _: bool
   _: bool
 }
@@ -3591,7 +3607,9 @@ type HudManaVisuals {
 type HudVisualsFromStat {
   Stat: Stats @unique
   HudLifeVisual: HudLifeVisuals
+  HudManaVisual: HudManaVisuals
   HudESVisual: HudEnergyShieldVisuals
+  _: bool
 }
 
 # Added 0.1
@@ -3624,7 +3642,7 @@ type Incursion2CorruptionCurrencies {
 # Added 0.4
 type Incursion2Crafting {
   Id: string @unique
-  BaseItemType: BaseItemTypes
+  CurrencyItem: CurrencyItems
   _: i32
   _: i32
   Icon_DDSFile: string @file(ext: ".dds")
@@ -4346,7 +4364,7 @@ type MapDeviceRecipes @tags(list: ["item:recipe"]) {
   _: bool
   OpenAchievemnts: [AchievementItems]
   _: bool
-  Mods: [Mods]
+  Stats: [Stats]
   _: bool
   _: bool
 }
@@ -5579,7 +5597,7 @@ type NPCTalk {
   _: bool
   DialogueOption2: string
   ConsoleQuickAction: NPCTalkConsoleQuickActions
-  WorldArea1: WorldAreas
+  WorldArea1: [WorldAreas]
   _: i32
   Characters: [Characters]
   _: i32
@@ -5593,6 +5611,12 @@ type NPCTalk {
   _: bool
   Ascendancy: [Ascendancy]
   _: bool
+  _: rid
+  _: i32
+  _: rid
+  _: i32
+  _: i32
+  _: [rid]
 }
 
 type NPCTalkCategory {
@@ -7981,6 +8005,7 @@ type WorldAreaLeagueChances {
   _: i32 # StrongboxChance?
   StoneCirclesChance: i32
   VaalTempleChance: i32 # Fate of the Vaal league
+  _: i32
   ExpeditionChance: i32
   RitualChance: i32
 }
