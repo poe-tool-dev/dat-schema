@@ -7020,6 +7020,7 @@ type QuestRewards @tags(list: ["item:reward"]) {
   _: bool
   _: bool
   _: rid # All rows empty
+  QuestFlag: QuestFlags
 }
 
 type QuestRewardOffers {
