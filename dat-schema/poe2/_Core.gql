@@ -1416,9 +1416,9 @@ type CharacterPanelTabs {
 
 # Added 1.0
 type CharacterSkillDisplayMods {
-  _: rid
+  Mod: Mods
   SkillGem: SkillGems
-  _: bool
+  OffHandOnly: bool
 }
 
 type CharacterVariationGroups {
