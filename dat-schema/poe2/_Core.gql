@@ -4428,11 +4428,12 @@ type ItemBoxPaperDollInventoryLayout {
   Inventory: Inventories
   _: i32
   _: i32
-  _: i32
-  _: i32
-  _: i32
-  _: i32
-  _: i32
+  Width: i32
+  Height: i32
+  "Pixels at the 1600 px reference height, as are Y and CellSize"
+  X: i32
+  Y: i32
+  CellSize: i32
   _: bool
 }
 
@@ -6676,7 +6677,7 @@ type PassiveSkills {
   GrantedSkill: SkillGems
   WeaponPointsGranted: i32
   IsFree: bool
-  _: bool # Smith of Kitava body armour passives, maybe DoNotDraw(Connection)Line?
+  HideConnection: bool
   UnlockedBy: [PassiveSkills]
   VisibleForAscendancy: Ascendancy
   _: bool
@@ -6698,7 +6699,7 @@ type PassiveSkills {
   _: bool
   _: bool
   _: bool
-  _: rid
+  GrantedItem: BaseItemTypes
   _: bool
   _: bool
   _: string
@@ -7079,7 +7080,8 @@ type QuestStates {
 
 type QuestStaticRewards {
   QuestFlag: QuestFlags
-  _: i32
+  "Weapon set passive skill points the reward grants"
+  WeaponPassives: i32
   RewardStats: [Stats]
   RewardStatsValues: [i32]
   QuestKey: Quest
@@ -7859,7 +7861,8 @@ type SoulCoreStatCategories {
   Id: string @unique
   TargetItemClasses: [ItemClasses]
   Display: string @localized
-  _: i32
+  "ItemClassFlags index the item class needs, 8 for none"
+  ItemClassFlag: i32
 }
 
 # Added 0.4
