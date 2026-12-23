@@ -3801,9 +3801,9 @@ type GrantedEffectDisplayInfoRegrouping {
 type GrantedEffectLabels {
   Id: string
   Text: string
-  _: bool
-  _: bool
-  _: bool
+  Show: bool
+  PrimaryStatSetStats: bool
+  SkillDescription: bool
 }
 
 type GrantedEffectQualityStats @tags(list: ["item:droptable"]) {
