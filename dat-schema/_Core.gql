@@ -4023,7 +4023,7 @@ type MonsterPackEntries {
 
 type MonsterPacks {
   Id: string @unique
-  _: i32
+  StaticCount: i32
   WorldAreasKeys: [WorldAreas]
   MinCount: i32
   MaxCount: i32
