@@ -116,9 +116,9 @@ type LabyrinthSecrets {
 type LabyrinthSection {
   Id: string
   ExclusionGroup: LabyrinthExclusionGroups
+  Difficulty: i32
   _: i32
-  _: i32
-  _: i32
+  Section: i32
   _: i32
 }
 
@@ -129,8 +129,8 @@ type LabyrinthSectionLayout {
   LabyrinthSecretsKey0: LabyrinthSecrets
   LabyrinthSecretsKey1: LabyrinthSecrets
   LabyrinthAreasKey: LabyrinthAreas
-  Float0: f32
-  Float1: f32
+  X: f32
+  Y: f32
   LabyrinthNodeOverridesKeys: [LabyrinthNodeOverrides]
 }
 
