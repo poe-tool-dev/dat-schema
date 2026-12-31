@@ -6714,7 +6714,7 @@ type PassiveSkillQuestStaticRewards {
   QuestFlag2: QuestFlags
   _: string
   _: bool
-  _: string
+  QuestIcon: string
   PassiveSkill2: PassiveSkills
 }
 
