@@ -2619,7 +2619,7 @@ type EndgameMapAtlas {
   MapObjective: EndgameMapObjectives
   _: i32
   _: i32
-  _: EndgameMapAtlas
+  WallTower: EndgameMapAtlas
   BiomeGroundType: EndgameMapBiomeGroundTypes
   MapDecoration1: EndgameMapDecorations
   MapDecoration2: EndgameMapDecorations
