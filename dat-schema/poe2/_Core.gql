@@ -2665,11 +2665,11 @@ type EndgameMapBiomes {
 type EndgameMapBiomeGroundTypes {
   Id: string
   _: string @file(ext: ".gt")
-  _: string @file(ext: ".gt")
-  _: string @file(ext: ".gt")
-  _: string @file(ext: ".gt")
-  _: string @file(ext: ".gt")
-  _: string @file(ext: ".gt")
+  GroundType: string @file(ext: ".gt")
+  CorruptedGroundType: string @file(ext: ".gt")
+  CosmeticGroundType: string @file(ext: ".gt")
+  SanctifiedGroundType: string @file(ext: ".gt")
+  IslandGroundType: string @file(ext: ".gt")
 }
 
 type EndgameMapCompletionQuests {
